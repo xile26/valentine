@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hernita 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS',cursive;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  overflow-x:hidden;
+}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:25px;
+  margin-top:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  animation:pop .6s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+button{
+  background:#ff4d6d;
+  border:none;
+  color:white;
+  padding:12px 24px;
+  border-radius:30px;
+  font-size:16px;
+  margin:8px;
+  cursor:pointer;
+}
+
+.hidden{display:none}
+img{width:100%;border-radius:20px}
+
+.name{
+  font-family:'Pacifico',cursive;
+  font-size:34px;
+  color:#ff4d6d;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:22px;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100vh);opacity:0}
+}
+
+/* sparkles */
+.sparkle{
+  position:fixed;
+  animation:twinkle 2s linear infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0}
+  50%{opacity:1}
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.popup-card{
+  background:white;
+  padding:25px;
+  border-radius:25px;
+  max-width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="dandelions.mp3">
+</audio>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="card" id="p1">
+  <h2 class="name">Hernita 💖</h2>
+  <p>My heart already knows the answer…</p>
+  <h3>Will you be my Valentine? 🌹</h3>
+  <button onclick="playMusic()">Play Music 🎵</button><br>
+  <button onclick="yes()">Yes 💖</button>
+  <button onclick="no()">No 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="p2">
+  <h3>Just for you 🥹</h3>
+  <p style="font-size:32px">🌹 🍫 🧸 💝</p>
+  <p>Little things, big feelings.</p>
+  <button onclick="next()">Next 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="p3">
+  <img id="slide" src="photo1.jpg">
+  <p>You make ordinary moments feel special.</p>
+  <button onclick="next2()">Next ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="p4">
+  <h3>Valentine Week 💌</h3>
+
+  <div onclick="openPop('Rose Day 🌹','You are the most beautiful rose in my life. Not because you are perfect, but because you make everything feel warmer. With all my love 💖')">Rose Day 🌹</div>
+
+  <div onclick="openPop('Propose Day 💍','I choose you today and every day that follows. With certainty, with hope, and with love. With all my love 💖')">Propose Day 💍</div>
+
+  <div onclick="openPop('Chocolate Day 🍫','Life is sweeter with you in it. You make everything better just by being you. With all my love 💖')">Chocolate Day 🍫</div>
+
+  <div onclick="openPop('Promise Day 🤞','I promise to care, to listen, and to keep choosing you even on hard days. With all my love 💖')">Promise Day 🤞</div>
+
+  <div onclick="openPop('Hug Day 🤍','This hug is for comfort, safety, and warmth. My safe place is with you. With all my love 💖')">Hug Day 🤍</div>
+
+  <div onclick="openPop('Kiss Day 😘','Every kiss is a reminder that love can be gentle and exciting at the same time. With all my love 💖')">Kiss Day 😘</div>
+
+  <div onclick="openPop('Valentine’s Day 💖','Love for me is choosing you every single day. Thank you for being my today and my always. With all my love 💖')">Valentine’s Day 💖</div>
+
+  <button onclick="ending()">Final 💖</button>
+</div>
+
+<!-- END -->
+<div class="card hidden" id="p5">
+  <h2 class="name">Thank you for accepting 💖</h2>
+  <p>
+    You didn’t just say yes to a question,<br>
+    you said yes to us.
+  </p>
+  <p>
+    I’ll choose you in the loud days,<br>
+    the quiet moments,<br>
+    and everything in between.
+  </p>
+  <p><b>With all my love 💖</b></p>
+</div>
+
+</div>
+
+<!-- LETTER POPUP -->
+<div class="popup" id="popup" onclick="closePop()">
+  <div class="popup-card">
+    <h3 id="popupTitle"></h3>
+    <p id="popupText"></p>
+    <p><b>With all my love 💖</b></p>
+    <button onclick="closePop()">Close</button>
+  </div>
+</div>
+
+<!-- ANGRY CAT -->
+<div class="popup" id="catPopup" onclick="closeCat()">
+  <div class="popup-card">
+    <img src="https://i.imgur.com/8Km9tLL.png">
+    <p><b>You cannot decline 😾💖</b></p>
+    <button onclick="closeCat()">Okay 😳</button>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+let slide = 1;
+
+function playMusic(){
+  music.play();
+}
+
+function yes(){
+  p1.classList.add("hidden");
+  p2.classList.remove("hidden");
+  effects();
+}
+
+function next(){
+  p2.classList.add("hidden");
+  p3.classList.remove("hidden");
+}
+
+function next2(){
+  p3.classList.add("hidden");
+  p4.classList.remove("hidden");
+}
+
+function ending(){
+  p4.classList.add("hidden");
+  p5.classList.remove("hidden");
+}
+
+function no(){
+  catPopup.style.display="flex";
+}
+
+function openPop(title,text){
+  popupTitle.innerText = title;
+  popupText.innerText = text;
+  popup.style.display="flex";
+}
+
+function closePop(){
+  popup.style.display="none";
+}
+
+function closeCat(){
+  catPopup.style.display="none";
+}
+
+setInterval(()=>{
+  slide = slide % 5 + 1;
+  slide && (document.getElementById("slide").src = "photo"+slide+".jpg");
+},2500);
+
+function effects(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },400);
+
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  },700);
+}
+</script>
+
+</body>
+</html>
